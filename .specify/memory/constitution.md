@@ -1,50 +1,60 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# AI-Model-Trainer (48-Hour Hackathon) Constitution
+
+<!--
+Sync Impact Report
+Version change: unknown -> 1.0.0
+Modified principles:
+- Ruthless scope control (NEW)
+- Pre-baked over live (NEW)
+- Zero polish budget (NEW)
+- IBM Bob as the engine (NEW)
+- Demo-first architecture (NEW)
+Added sections: Additional Constraints, Development Workflow
+Removed sections: none
+Templates requiring updates:
+- .specify/templates/plan-template.md ⚠ pending
+- .specify/templates/spec-template.md ⚠ pending
+- .specify/templates/tasks-template.md ⚠ pending
+- .specify/templates/commands/*.md ⚠ pending
+Follow-up TODOs:
+- RATIFICATION_DATE: TODO(RATIFICATION_DATE): confirm original adoption date
+-->
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Ruthless scope control (NON-NEGOTIABLE)
+Every feature MUST directly contribute to the demo "wow" moment. If a feature does not materially improve the core demo narrative or reduce risk to delivering it within 48 hours, it MUST be cut. Rationale: tight timebox requires single-minded focus.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Pre-baked over live (PREFERENCE)
+Prefer hardcoded, tested, and reproducible outputs over risky live generation. When a dynamic result is required for the demo, provide a pre-baked, representative variant that demonstrates capability without runtime unpredictability.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Zero polish budget (TRADEOFF)
+Functionality beats aesthetics. Prioritize clear, working flows that can be demonstrated end-to-end; visual polish, animations, and non-essential UI refinements are out of scope unless they directly affect the demo narrative.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IBM Bob as the engine (MANDATE)
+All technical decisions MUST prioritize showcasing IBM Bob's repo-context capabilities. Engine integrations, data flows, and UI prompts should highlight Bob's ability to reason over repository contents and produce repeatable demo outputs.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Demo-first architecture (PROCESS)
+Design the demo flow, success criteria, and failure modes BEFORE writing application code. Architecture choices MUST be driven by the demo script and rollback scenarios to ensure the team can reliably present the "wow" moment.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Constraints
+Timebox: All work is constrained to the 48-hour hackathon window. Use single-owner features, minimal cross-team coordination, and explicit cut criteria. Keep external dependencies minimal; where risk exists, fallback to pre-baked assets.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Technology constraint: Prioritize tools and approaches that accelerate a demo: scripted data, local mocks, and deterministic seed values. IBM Bob must be integrated as the primary reasoning engine; other services are allowed only when they demonstrably enable the demo.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Security & compliance: Do not ship secrets or production credentials. Any demo data MUST be synthetic or sanitized.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+- Demo script first: Write the demo narrative and acceptance checklist before implementation.
+- MVP cutline: Identify the minimal set of interactions that prove the concept; implement those first.
+- Single source demos: Prefer a single, repeatable demo path rather than many branching scenarios.
+- Testing: Use manual smoke tests and a small set of automated checks for mission-critical paths (demo steps). Hardcode representative responses for complex integrations.
+- Code ownership: Assign clear owners per demo area and require at least one dry-run prior to the final demo.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution governs engineering and demo choices for the 48-hour hackathon project. Amendments during the hackathon are allowed only by the core team lead and MUST be recorded with rationale.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All decisions should be evaluated against the principles above; if a decision conflicts with a principle, it MUST be documented and approved by the lead.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): confirm original adoption date | **Last Amended**: 2026-05-16
+

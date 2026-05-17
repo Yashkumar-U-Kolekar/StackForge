@@ -1,0 +1,11 @@
+{
+  "presets": [
+    {
+      "id": "preset-1",
+      "feature": "Create a GET endpoint for user profiles",
+      "constraint": "Must use get_db_connection() from database.py",
+      "language": "python",
+      "code": "from flask import Flask, request, jsonify\nfrom database import get_db_connection\nfrom models import User\n\napp = Flask(__name__)\n\n@app.route('/users', methods=['GET'])\ndef get_users_by_role():\n    role = request.args.get('role')\n    \n    conn = get_db_connection()\n    cursor = conn.cursor()\n    \n    if role:\n        cursor.execute(\"SELECT id, email, role FROM users WHERE role = %s\", (role,))\n    else:\n        cursor.execute(\"SELECT id, email, role FROM users\")\n    \n    rows = cursor.fetchall()\n    cursor.close()\n    conn.close()\n    \n    users = [User(id=row[0], email=row[1], role=row[2]).dict() for row in rows]\n    \n    return jsonify(users)"
+    }
+  ]
+}
